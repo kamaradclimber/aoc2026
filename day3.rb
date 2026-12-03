@@ -2,34 +2,36 @@
 
 require 'set'
 
-# forest is a list of Sets. Each item is a line. Each line is represented by a set of its trees
-forest = []
+forest = Set.new
 
 File.read("day3.txt").split("\n").map(&:chars).each_with_index do |line, y|
-  l = Set.new
-  forest << l
   line.each_with_index do |c, x|
-    l << x if c == '#'
+    forest << [x,y] if c == '#'
   end
 end
 
-max_y = forest.size
 max_x = File.read("day3.txt").split("\n").first.size
+max_y = File.read("day3.txt").split("\n").size
 
 square_count = 0
+any_square_count = 0
 
-forest.each_with_index do |line, y|
-  line.each do |x|
-    # we need to count squares that have x,y as top-left corner
-    line.drop_while { |xx| xx <= x }.each do |xx|
-      potential_square_size = xx - x
-      next unless y+potential_square_size < forest.size
-      next unless forest[y+potential_square_size].include?(x) 
-      next unless forest[y+potential_square_size].include?(xx) 
-      # puts "Found a square (x=#{x},y=#{y}) of size #{potential_square_size}"
-      square_count += 1
-    end
+forest.each do |x,y|
+  # we need to count squares that have x,y as top-left corner
+  # puts "Trying with (#{x}, #{y}) as top corner"
+  forest.drop_while { |xx,yy| yy < y || xx <= x }.each do |xx,yy|
+    # xx,yy is the 2nd corner of our attempted square
+    next if xx <= x || yy < y
+    # puts "  Testing if 2nd corner could be #{xx},#{yy}"
+    x_delta = xx - x
+    y_delta = yy - y
+    next unless forest.include?([x-y_delta,y+x_delta])
+    next unless forest.include?([xx-y_delta,yy+x_delta])
+    # puts "  -> New square found!"
+    any_square_count += 1
+    square_count += 1 if yy == y
   end
 end
 
 puts "Part1: #{square_count}"
+puts "Part2: #{any_square_count}"
