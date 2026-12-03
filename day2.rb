@@ -1,12 +1,13 @@
 #!/usr/bin/env ruby
+# frozen_string_literal: true
 
-sequence = "roygbv".chars
+sequence = 'roygbv'.chars
 
 pos = { 'r' => 0, 'o' => 1, 'y' => 2, 'g' => 3, 'b' => 4, 'v' => 5 }
 
 current_position = 0
 
-input = File.read("day2.txt").strip.chars
+input = File.read('day2.txt').strip.chars
 
 def distance(pos, current_color, new_color)
   d = pos[new_color] - pos[current_color]
@@ -34,12 +35,12 @@ shift = 0
 loop do
   target_color = sequence[(pos[current_color] - shift) % sequence.size]
   r = reserve[target_color] || 0
-  if r > 0
+  if r.positive?
     # puts "Current position is #{current_position}, shift is #{shift}"
-    # puts "Moving by using all the #{target_color} available" 
+    # puts "Moving by using all the #{target_color} available"
     current_position += distance(pos, current_color, target_color)
     # move by multiples of 6 (from one color to the next identical color)
-    current_position += sequence.size * (r-1)
+    current_position += sequence.size * (r - 1)
     current_color = target_color
     reserve[target_color] = 0
     shift = 0
