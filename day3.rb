@@ -20,7 +20,7 @@ any_square_count = 0
 forest.each do |x, y|
   # we need to count squares that have x,y as top-left corner
   # puts "Trying with (#{x}, #{y}) as top corner"
-  forest.drop_while { |xx, yy| yy < y || xx <= x }.each do |xx, yy|
+  forest.each do |xx, yy|
     # xx,yy is the 2nd corner of our attempted square
     next if xx <= x || yy < y
 
