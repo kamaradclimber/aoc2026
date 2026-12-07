@@ -50,8 +50,23 @@ puts "There are #{attempts.size} combinations of maximum 3 button presses"
 
 part1 = attempts.map do |attempt|
   res = attempt.inject(0) { |memo, el| el.apply(memo) }
-  puts "We can reach #{res} with #{attempt.map(&:to_s).join}" if res > 0
+  # puts "We can reach #{res} with #{attempt.map(&:to_s).join}" if res > 0
   res
 end.uniq.sum
 
 puts "Part1: #{part1}"
+
+to_explore = [0]
+explored = Set.new
+
+until to_explore.empty?
+  n = to_explore.shift
+  buttons.each do |b|
+    nn = b.apply(n)
+    next if nn > 9999
+    to_explore.push(nn) unless explored.include?(nn) || to_explore.include?(nn)
+  end
+  explored << n
+end
+
+puts "Part2: #{explored.sum}"
