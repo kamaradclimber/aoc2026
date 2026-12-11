@@ -137,7 +137,15 @@ puts "Detected as many as we can"
 
 def print(input)
   input.each do |line|
-    puts line.join
+    puts line.
+      join.
+      tr('F', '┌').
+      tr('7', '┐').
+      tr('L', '└').
+      tr('J', '┘').
+      tr('-', '─').
+      tr('|', '│').
+      tr('.', '·')
   end
 end
 
